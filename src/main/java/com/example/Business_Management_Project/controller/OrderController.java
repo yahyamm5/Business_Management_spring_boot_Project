@@ -4,6 +4,8 @@ import com.example.Business_Management_Project.Service.OrderService;
 import com.example.Business_Management_Project.moduls.Orders;
 import com.example.Business_Management_Project.moduls.User;
 import org.aspectj.apache.bcel.classfile.Module;
+import org.aspectj.weaver.ast.Or;
+import org.springframework.boot.autoconfigure.neo4j.Neo4jProperties;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,6 +35,22 @@ public class OrderController {
                 newOrder.getOrderQuantity(),
                 newOrder.getOrderTotalAmmout()
         ), HttpStatus.CREATED);
+    }
+
+    @GetMapping("/id:/{o_id}")
+    public ResponseEntity<Orders> getOneOrder(@RequestParam Integer o_id) {
+        return new ResponseEntity<Orders>(orderService.getOrder(o_id), HttpStatus.FOUND);
+    }
+
+    @PostMapping("/update/id:{o_id}")
+    public ResponseEntity<Orders> updateOrder(@RequestParam Integer o_id,@RequestBody Orders NewOrder){
+        return new ResponseEntity<Orders>(orderService.updateOrder(o_id,NewOrder), HttpStatus.OK);
+    }
+
+    @ResponseStatus(HttpStatus.OK)
+    @DeleteMapping("/delete/id:{o_id}")
+    public void deleteOneOrder(@RequestParam Integer o_id) {
+        orderService.deleteOrder(o_id);
     }
 
     @PostMapping("/by/{user_id}")

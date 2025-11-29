@@ -4,6 +4,7 @@ import com.example.Business_Management_Project.Repositors.OrdersRepository;
 import com.example.Business_Management_Project.moduls.Orders;
 import com.example.Business_Management_Project.moduls.User;
 import jakarta.transaction.Transactional;
+import org.antlr.v4.runtime.atn.SemanticContext;
 import org.aspectj.weaver.ast.Or;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -37,14 +38,16 @@ public class OrderService {
                 .orElseThrow(() -> new RuntimeException("User with " + id + " was not found"));
     }
 
-    public void updateOrder(Integer id,Orders order) {
+    public Orders updateOrder(Integer id,Orders order) {
         order.setOrderId(id);
-        ordersRepository.save(order);
+        return ordersRepository.save(order);
     }
+
 
     public void deleteOrder(Integer id) {
         ordersRepository.deleteById(id);
     }
+
     public List<Orders> findAllOrdersByUser(User user) {
         return ordersRepository.findOrdersByUser(user);
     }
